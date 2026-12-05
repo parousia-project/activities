@@ -18,9 +18,9 @@
     "api-check": "bun run tools/api-check.ts"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.4",
-    "oxfmt": "^0.76.0",
-    "oxlint": "^1.91.0"
+    "@types/bun": "^1.4.5",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0"
   },
   "peerDependencies": {
     "typescript": "^7.0.2"
