@@ -87,6 +87,17 @@
         "enum": ["media", "thumbnails"]
       }
     },
+    "players": {
+      "description": "With media: the players in an iframe whose clock it hears, by the `source`, `channel` or `type` their messages carry. Parousia knows no player by name, so a player a single site embeds is declared by that site's Activity. Only the declared ones are heard.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][\\w:.-]{0,39}$"
+      }
+    },
     "settings": {
       "description": "Options for the Activity's page in the extension; detect() receives their values.",
       "type": "array",

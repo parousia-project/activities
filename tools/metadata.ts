@@ -13,6 +13,7 @@ export interface Metadata {
   discordClientId?: string;
   icon?: string;
   data?: Array<"media" | "thumbnails">;
+  players?: string[];
   settings?: Setting[];
 }
 
@@ -39,6 +40,7 @@ const TOP_KEYS = new Set([
   "discordClientId",
   "icon",
   "data",
+  "players",
   "settings",
 ]);
 const SETTING_KEYS = new Set([
@@ -219,6 +221,24 @@ export function checkMetadata(value: unknown, folder: string): string[] {
     const kinds = ["media", "thumbnails"];
     if (!Array.isArray(data) || data.length === 0 || !data.every((kind) => kinds.includes(kind))) {
       problems.push(`data must list the page data it takes, from: ${kinds.join(", ")}`);
+    }
+  }
+
+  const players = value.players;
+  if (players !== undefined) {
+    if (!Array.isArray(data) || !data.includes("media")) {
+      problems.push("players are for the media page data: data must list media");
+    }
+    if (
+      !Array.isArray(players) ||
+      players.length === 0 ||
+      players.length > 4 ||
+      new Set(players).size !== players.length ||
+      !players.every(
+        (source) => typeof source === "string" && /^[A-Za-z0-9][\w:.-]{0,39}$/.test(source),
+      )
+    ) {
+      problems.push("players must list 1 to 4 different player sources (letters, digits, : . _ -)");
     }
   }
 
